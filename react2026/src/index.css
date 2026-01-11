@@ -1,17 +1,47 @@
-@import url('https://fonts.˝googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: '', sans-serif;
+  font-family: "inter", sans-serif;
+}
+
+body {
+  background-color: #121212;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 60px;
 }
 
 .switch-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  height: 260px;
+  width: 420px;
+  background-color: #1e1e1e;
+  border-radius: 24px;
+  border: 1px solid #2a2a2a;
+}
+
+.calorie-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 260px;
+  width: 420px;
+  background-color: #1e1e1e;
+  border-radius: 24px;
+  border: 1px solid #2a2a2a;
+  gap: 12px;
 }
 
 .switch-button {
@@ -20,6 +50,9 @@
   align-items: center;
   gap: 4px;
   background-color: #222222;
+  user-select: none;
+
+  color: #fff;
 
   padding-top: 10px;
   padding-right: 20px;
@@ -27,19 +60,79 @@
   padding-left: 16px;
   min-width: 64px;
   border-radius: 100px;
-  border:1px solid #363636;
+  border: 1px solid #363636;
   cursor: pointer;
-
 }
-
 
 .switch-button:active {
   /* background-color: #1b1b1b; */
   transform: scale(0.92);
   transition: transform 200ms ease-in-out;
-
 }
 
+.upperBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 
- 
+  gap: 4px;
+}
 
+.calorie-value {
+  font-size: 48px;
+  font-weight: 600;
+  color: #fff;
+  user-select: none;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 700;
+  align-self: stretch;
+}
+
+.calorie-unit {
+  font-size: 16px;
+  font-weight: 360;
+  letter-spacing: 0.5px;
+  color: #888;
+  user-select: none;
+}
+
+.lowerBox {
+  display: flex;
+  flex-direction: row;
+  width: fit-content;
+  height: fit-content;
+  gap: 120px;
+}
+
+.increamentButton,
+.decrementButton {
+  display: flex;
+  padding: 8px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  border-radius: 100px;
+  border: 1.4px solid #262626;
+  background: #1a1a1a;
+
+  color: #6f6f6f;
+  cursor: pointer;
+}
+
+.increamentButton:hover,
+.decrementButton:hover {
+  color: #fff;
+  border: 1.4px solid #444444;
+  transition: color 180ms ease-in-out;
+}
+
+.increamentButton:active {
+  transform: scale(0.9) rotate(40deg);
+  transition: transform 100ms ease-in-out;
+}
+
+.decrementButton:active {
+  transform: scale(0.9) rotate(-40deg);
+  transition: transform 200ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
